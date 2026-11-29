@@ -35,6 +35,8 @@ import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
+import nine_to_five
+
 CIF = "24182945"
 COMPANY = "IRON RECYCLE SRL"
 ANOFM_API = ("https://mediere.anofm.ro/api/entity/vw_public_job_posting"
@@ -148,7 +150,7 @@ def same_company(posting):
 
 def site_jobs(today=None):
     """Anunțurile 9to5 publicate, ale firmei, proaspete și neexpirate."""
-    rows = json.loads(fetch(LIST_URL))
+    rows = nine_to_five.fetch_rows("IRON RECYCLE", LIST_URL)
     if not isinstance(rows, list):
         return []
     jobs = []
